@@ -13,7 +13,7 @@
       background-color: #F5F5DC;
       padding: 40px;
       text-align: center;
-      color: white;
+      color: #2b0a0a;
     }
 
     .container{
@@ -22,6 +22,7 @@
       width: 380px;
       margin: auto;
       border-radius: 8px;
+      color: white;
     }
 
     h1{
@@ -43,7 +44,7 @@
     }
 
     button{
-      background-color: #900603;
+      background-color: #B22222;
       color: white;
       border: none;
       padding: 10px;
@@ -52,55 +53,71 @@
     }
 
     button:hover{
-      background-color: #ff4500;
+      background-color: #8B0000;
     }
   </style>
 </head>
 
 <body>
+  <div class = "container">
+    <h1>Heat Index Checker</h1>
 
-<div class="container">
+    <p>
+       Input the temperature (°C) and humidity (%). <br>
+       Click the "Check" button to see the heat index and status.
+    </p><br>
 
-  <h1>Heat Index Checker</h1>
-  <p>Enter temperature and humidity, then click check.</p>
+    <input type="number" id="temp" placeholder="Temperature (°C)">
+    <input type="number" id="humidity" placeholder="Humidity (%)">
 
-  <input type="number" id="temp" placeholder="Temperature (°C)">
-  <input type="number" id="humidity" placeholder="Humidity (%)">
+    <button class="btn btn-primary" onclick="checkHeat()">Check</button>
 
-  <button onclick="checkHeat()">Check Heat</button>
-
-</div>
+    <h3 id="result"></h3>
+  </div>
 
 <script>
-  function checkHeat(){
+  function checkHeat() {
+    var tInput= parseFloat(document.getElementById("temp").value);
+    var hInput = document.getElementById("humidity").value;
 
-    let t = parseFloat(document.getElementById("temp").value);
-    let h = parseFloat(document.getElementById("humidity").value);
-
-    let heatIndex = t + (0.33 * h) - 4;
-    let status = "";
-
-    if(heatIndex <= 27){
-      status = "Comfortable / Cool";
-    }
-    else if(heatIndex <= 32){
-      status = "Warm";
-    }
-    else if(heatIndex <= 37){
-      status = "Hot";
-    }
-    else if(heatIndex <= 41){
-      status = "Very Hot / Caution";
-    }
-    else{
-      status = "Extreme Heat / Danger";
+    if (tInput === "" || hInput === ""){
+      alert("Invalid input! Please fill in all fields.");
+      return;
     }
 
-    alert(
-      "Heat Index: " + heatIndex.toFixed(2) + "°C\n" +
-      "Status: " + status
-    );
-  }
+    var temperature = parseFloat(tInput);
+    var humidity = parseFloat(hInput);
+
+    var heatIndex = temperature + (0.33 * humidity) - 4;
+    var status;
+
+    switch (true) {
+        case (heatIndex <= 27):
+            status = "Comfortable / Cool";
+            break;
+
+        case (heatIndex <= 32):
+            status = "Warm";
+            break;
+
+        case (heatIndex <= 37):
+            status = "Hot";
+            break;
+
+        case (heatIndex <= 41):
+            status = "Very Hot / Caution";
+            break;
+
+        default:
+            status = "Extreme Heat / Danger";
+            break;
+    }
+      alert(
+        "Heat Index: " + heatIndex.toFixed(2) + "°C\n" +
+        "Status: " + status
+      );
+
+}
 </script>
 
 </body>
